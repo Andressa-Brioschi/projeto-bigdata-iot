@@ -1,0 +1,22 @@
+CREATE VIEW avg_temp_in_out AS
+SELECT 
+    "out/in" as ambiente,
+    AVG(temp) as avg_temp
+FROM temperature_readings
+GROUP BY "out/in";
+
+CREATE VIEW leituras_por_hora AS
+SELECT 
+    EXTRACT(HOUR FROM TO_TIMESTAMP(noted_date, 'DD-MM-YYYY HH24:MI')) as hora,
+    COUNT(*) as contagem
+FROM temperature_readings
+GROUP BY hora
+ORDER BY hora;
+
+CREATE VIEW media_temp_por_dia AS
+SELECT 
+    DATE(TO_TIMESTAMP(noted_date, 'DD-MM-YYYY HH24:MI')) as data,
+    AVG(temp) as temp_media
+FROM temperature_readings
+GROUP BY data
+ORDER BY data;
